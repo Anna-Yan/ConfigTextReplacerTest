@@ -27,7 +27,7 @@
 - **Regression** — Test fixed inputs and expected outputs; if the output changes, we have a regression.
 - **End-to-end (E2E)** — Run the real script with real arguments and check exit code and output.
 - **Performance** — Check that big inputs (many lines, many keys) finish in a few seconds.
-- **White-box** — Test specific branches in the code (e.g. “no matches” vs “has matches”).
+- **White-box** — Test specific branches in the code (e.g. "no matches" vs "has matches").
 
 ---
 
@@ -91,16 +91,16 @@ We make sure important branches are executed:
 
 ---
 
-## 6. Regression tests — 6 tests
+## 6. Regression tests — 7 tests
 
-Fixed inputs and expected outputs. If the result changes, it’s a regression.
+Fixed inputs and expected outputs. If the result changes, it's a regression.
 
 | ID        | Scenario                    |
 |-----------|-----------------------------|
 | REGR-001  | Sample config + sample text (official task) |
 | REGR-002  | One key, one line           |
 | REGR-003  | `bbbb` → non-overlapping `bb` |
-| REGR-004  | Sort by “symbols replaced” (desc) |
+| REGR-004  | Sort by "symbols replaced" (desc) |
 | REGR-005  | Config parsing (spaces, empty lines) |
 | REGR-006  | Case-sensitive replacements |
 | REGR-007  | **Big sample:** 400 lines, 50 keys (`sample_config_big.txt` + `sample_text_big.txt`). Same line count, sort order, known replacements. |
@@ -168,9 +168,9 @@ python3 -m unittest discover -s tests -p "test_*.py" -v
 python3 -m unittest tests.test_config_text_replacer_istqb -v   # Unit
 python3 -m unittest tests.test_regression -v                   # Regression
 python3 -m unittest tests.test_integration -v                  # Integration
-python3 -m unittest tests.test_functional -v                    # Functional
+python3 -m unittest tests.test_functional -v                   # Functional
 python3 -m unittest tests.test_e2e -v                          # E2E
-python3 -m unittest tests.test_performance -v                   # Performance
+python3 -m unittest tests.test_performance -v                  # Performance
 ```
 
 **With coverage report in terminal:**

@@ -1,4 +1,6 @@
-# Config Text Replacer — Senior Automation QA Task
+# Config Text Replacer — Automation Tester
+
+**[Test Design →](https://github.com/Anna-Yan/ConfigTextReplacerTest/blob/main/TEST_DESIGN.md)**
 
 Reads key=value pairs from a configuration file and replaces each key by its value for **all non-overlapping matches** in a text file. Changed lines are **sorted by total number of symbols replaced** (most changed first); unchanged lines follow. Result is printed to the console.
 
@@ -130,7 +132,7 @@ The project includes a **YAML workflow** so tests run automatically on GitHub:
 
 - **File:** `.github/workflows/tests.yml`
 - **When:** On every push and pull request to `main` or `master`
-- **What it does:** Sets up Python, installs dependencies from `requirements.txt`, runs all 70 tests, then runs coverage and prints the report
+- **What it does:** Sets up Python, installs dependencies from `requirements.txt`, runs all 73 tests, then runs coverage and prints the report
 
 If you push this repo to GitHub, the **Actions** tab will show the test runs. No YAML file was required for local development; it is only for automated testing in the cloud.
 
