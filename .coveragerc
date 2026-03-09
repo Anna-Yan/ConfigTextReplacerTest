@@ -1,0 +1,14 @@
+[run]
+source = .
+omit = tests/*, venv/*, run_tests.sh
+branch = true
+
+[report]
+show_missing = true
+skip_covered = false
+precision = 2
+exclude_lines =
+    pragma: no cover
+
+[html]
+directory = htmlcov
