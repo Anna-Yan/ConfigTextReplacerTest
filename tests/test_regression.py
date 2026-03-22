@@ -3,21 +3,17 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from config_text_replacer import process_file, load_config, replace_line
-
-
-def project_root() -> Path:
-    return Path(__file__).resolve().parent.parent
-
 
 class TestRegressionFixedScenarios(unittest.TestCase):
 
     def test_sample_config_and_text_golden_output(self):
-        out = process_file(
-            str(project_root() / "sample_config.txt"),
-            str(project_root() / "sample_text.txt"),
-        )
+        config_path = DATA / "sample_config.txt"
+        text_path = DATA / "sample_text.txt"
+        self.assertTrue(config_path.exists(), f"{config_path} missing")
+        self.assertTrue(text_path.exists(), f"{text_path} missing")
+        out = process_file(str(config_path), str(text_path))
         expected = (
             "b#sjcf_znsyybvo!\n"
             "dzjf#zemfzocfnz%\n"
@@ -27,15 +23,8 @@ class TestRegressionFixedScenarios(unittest.TestCase):
         self.assertEqual(out, expected)
 
     def test_single_key_single_line_regression(self):
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".cfg", delete=False) as c:
-            c.write("x=Y\n")
-            c.flush()
-            cfg = c.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as t:
-            t.write("xxx\n")
-            t.flush()
-            txt = t.name
-        out = process_file(cfg, txt)
+        with temp_config("x=Y\n") as cfg, temp_text("xxx\n") as txt:
+            out = process_file(cfg.name, txt.name)
         self.assertEqual(out.strip(), "YYY")
 
     def test_non_overlapping_bb_regression(self):
@@ -44,18 +33,8 @@ class TestRegressionFixedScenarios(unittest.TestCase):
         self.assertEqual(count, 4)
 
     def test_sort_order_regression(self):
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".cfg", delete=False) as c:
-            c.write("a=z\n")
-            c.flush()
-            cfg = c.name
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as t:
-            t.write("a\n")
-            t.write("aaa\n")
-            t.write("aa\n")
-            t.write("x\n")
-            t.flush()
-            txt = t.name
-        out = process_file(cfg, txt)
+        with temp_config("a=z\n") as cfg, temp_text("a\naaa\naa\nx\n") as txt:
+            out = process_file(cfg.name, txt.name)
         lines = out.splitlines()
         self.assertEqual(lines[0], "zzz")
         self.assertEqual(lines[1], "zz")
@@ -63,10 +42,8 @@ class TestRegressionFixedScenarios(unittest.TestCase):
         self.assertEqual(lines[3], "x")
 
     def test_config_parsing_regression(self):
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".cfg", delete=False) as f:
-            f.write("  a = b  \n\nc=d\n")
-            f.flush()
-            pairs = load_config(f.name)
+        with temp_config("  a = b  \n\nc=d\n") as cfg:
+            pairs = load_config(cfg.name)
         self.assertEqual(pairs, [("a", "b"), ("c", "d")])
 
     def test_case_sensitivity_regression(self):
@@ -74,8 +51,8 @@ class TestRegressionFixedScenarios(unittest.TestCase):
         self.assertEqual(out, "zZzz")
 
     def test_big_sample_regression(self):
-        config_path = project_root() / "sample_config_big.txt"
-        text_path = project_root() / "sample_text_big.txt"
+        config_path = DATA / "sample_config_big.txt"
+        text_path = DATA / "sample_text_big.txt"
         self.assertTrue(config_path.exists(), "sample_config_big.txt missing")
         self.assertTrue(text_path.exists(), "sample_text_big.txt missing")
         out = process_file(str(config_path), str(text_path))

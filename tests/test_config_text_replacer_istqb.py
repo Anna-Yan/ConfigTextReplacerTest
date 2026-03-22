@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from config_text_replacer import (
     load_config,
     find_non_overlapping_matches,

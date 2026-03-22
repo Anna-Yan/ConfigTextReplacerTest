@@ -1,0 +1,65 @@
+
+[project]
+name = "config-text-replacer"
+version = "1.0.0"
+description = "CLI tool to replace text using key-value config"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Anna Zaqaryan", email = "annazaqarwork@gmail.com" }
+]
+
+[build-system]
+requires = ["setuptools>=65.0"]
+build-backend = "setuptools.build_meta"
+
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "coverage[toml]>=7.0.0",
+    "mypy>=1.0.0",
+    "ruff>=0.3.0",
+    "pre-commit>=3.0.0"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q --strict-markers --tb=short"
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "slow: slow tests",
+    "smoke: critical tests",
+    "regression: full test suite"
+]
+
+[tool.coverage.run]
+branch = true
+source = ["config_text_replacer"]
+
+
+[project.scripts]
+config-text-replacer = "config_text_replacer.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]  # errors, warnings, imports
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
